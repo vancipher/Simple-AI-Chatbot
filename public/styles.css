@@ -1,0 +1,150 @@
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --border: #e6e6e6;
+  --text: #111111;
+  --muted: #666666;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcfc 100%);
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app {
+  width: min(900px, 100%);
+  height: min(92vh, 760px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.topbar {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.chat {
+  padding: 20px;
+  overflow-y: auto;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  max-width: 84%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  animation: fadeIn 180ms ease-out;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #f8f8f8;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: #ffffff;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 2px 0;
+}
+
+.composer {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px;
+  background: #ffffff;
+}
+
+.composer input {
+  height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.composer input:focus {
+  border-color: #bdbdbd;
+}
+
+.composer button {
+  height: 46px;
+  min-width: 92px;
+  border: 1px solid #d7d7d7;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111111;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.composer button:hover {
+  background: #f7f7f7;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 10px;
+  }
+
+  .app {
+    height: 96vh;
+    border-radius: 12px;
+  }
+
+  .message {
+    max-width: 94%;
+  }
+}
